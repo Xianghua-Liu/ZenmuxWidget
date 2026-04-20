@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Zenmux Status Widget",
+  "version": "1.0.0",
+  "description": "A glassmorphism status widget for monitoring Zenmux API usage, quota, and flow rate on your new tab page.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": [
+    "storage",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://zenmux.ai/*",
+    "https://*.zenmux.ai/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "128": "icon.png"
+  }
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Tab</title>
+    <link rel="stylesheet" href="widget.css">
+</head>
+<body>
+
+    <div id="zenmux-widget" class="zenmux-widget">
+        <div class="zenmux-widget__header" id="widget-drag-handle">
+            <span>Zenmux Status</span>
+            <button class="zenmux-widget__settings-btn" id="widget-settings-toggle" title="Settings">
+                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            </button>
+        </div>
+
+        <div id="widget-content">
+            <div class="zenmux-widget__item">
+                <span class="zenmux-widget__label">Flow Base / Effective</span>
+                <span class="zenmux-widget__value" id="flow-value">-- / --</span>
+            </div>
+            <div class="zenmux-widget__item">
+                <span class="zenmux-widget__label">5h Usage</span>
+                <span class="zenmux-widget__value" id="usage-5h-text">--%</span>
+                <div class="zenmux-widget__progress"><div class="zenmux-widget__progress-fill" id="usage-5h-fill"></div></div>
+                <span class="zenmux-widget__detail" id="usage-5h-detail"></span>
+            </div>
+            <div class="zenmux-widget__item">
+                <span class="zenmux-widget__label">7d Usage</span>
+                <span class="zenmux-widget__value" id="usage-7d-text">--%</span>
+                <div class="zenmux-widget__progress"><div class="zenmux-widget__progress-fill" id="usage-7d-fill"></div></div>
+                <span class="zenmux-widget__detail" id="usage-7d-detail"></span>
+            </div>
+        </div>
+
+        <div id="widget-nokey" class="zenmux-widget__nokey" style="display:none;">
+            Click ⚙ to set your API Key
+        </div>
+
+        <div class="zenmux-widget__settings" id="widget-settings">
+            <label>API Key</label>
+            <input type="password" id="widget-apikey" placeholder="sk-mg-v1-...">
+            <label>Font</label>
+            <select id="widget-font">
+                <option value="default">Default (System)</option>
+                <option value="monospace">Monospace</option>
+                <option value="'Courier New', monospace">Courier New</option>
+                <option value="'Consolas', monospace">Consolas</option>
+                <option value="'Microsoft YaHei', sans-serif">Microsoft YaHei</option>
+                <option value="'Georgia', serif">Georgia</option>
+            </select>
+            <label>Size</label>
+            <select id="widget-scale">
+                <option value="0.75">Small</option>
+                <option value="1" selected>Medium</option>
+                <option value="1.25">Large</option>
+            </select>
+        </div>
+
+        <div class="zenmux-widget__resize" id="widget-resize-handle"></div>
+    </div>
+
+    <script src="widget.js"></script>
+</body>
+</html>

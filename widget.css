@@ -1,0 +1,240 @@
+/* Zenmux Status Widget - Standalone Styles */
+
+:root {
+    --widget-text: #ffffff;
+    --widget-glass-bg: rgba(255, 255, 255, 0.1);
+    --widget-glass-border: rgba(255, 255, 255, 0.2);
+    --widget-glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --widget-accent: #4facfe;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--widget-text);
+    height: 100vh;
+    overflow: hidden;
+    background: #1a1a2e;
+}
+
+/* Widget Container */
+.zenmux-widget {
+    --widget-scale: 1;
+    position: fixed;
+    top: 20px;
+    left: auto;
+    right: 20px;
+    background: var(--widget-glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--widget-glass-border);
+    border-radius: 12px;
+    padding: 15px;
+    width: 220px;
+    min-width: 180px;
+    max-width: 400px;
+    box-shadow: var(--widget-glass-shadow);
+    color: white;
+    z-index: 10;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+    font-size: calc(1rem * var(--widget-scale));
+    user-select: none;
+}
+
+.zenmux-widget.dragging {
+    transition: none;
+    opacity: 0.9;
+}
+
+.zenmux-widget:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Header (Drag Handle) */
+.zenmux-widget__header {
+    font-size: 0.85em;
+    font-weight: 600;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--widget-glass-border);
+    color: var(--widget-accent);
+    letter-spacing: 0.5px;
+    cursor: grab;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.zenmux-widget__header:active {
+    cursor: grabbing;
+}
+
+/* Settings Toggle */
+.zenmux-widget__settings-btn {
+    background: none;
+    border: none;
+    color: var(--widget-glass-border);
+    cursor: pointer;
+    padding: 2px;
+    width: auto;
+    line-height: 1;
+    transition: color 0.2s, transform 0.3s;
+}
+
+.zenmux-widget__settings-btn:hover {
+    color: var(--widget-accent);
+    transform: rotate(90deg);
+    filter: none;
+}
+
+/* Settings Panel */
+.zenmux-widget__settings {
+    display: none;
+    border-top: 1px solid var(--widget-glass-border);
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+.zenmux-widget__settings.visible {
+    display: block;
+}
+
+.zenmux-widget__settings label {
+    display: block;
+    font-size: 0.7em;
+    opacity: 0.7;
+    margin-bottom: 4px;
+    margin-top: 8px;
+}
+
+.zenmux-widget__settings label:first-child {
+    margin-top: 0;
+}
+
+.zenmux-widget__settings select,
+.zenmux-widget__settings input[type="password"],
+.zenmux-widget__settings input[type="text"] {
+    width: 100%;
+    padding: 5px 8px;
+    border-radius: 4px;
+    border: 1px solid var(--widget-glass-border);
+    background: rgba(0, 0, 0, 0.3);
+    color: white;
+    font-size: 0.75em;
+    outline: none;
+    margin-bottom: 0;
+}
+
+.zenmux-widget__settings select:focus,
+.zenmux-widget__settings input:focus {
+    border-color: var(--widget-accent);
+}
+
+/* Data Items */
+.zenmux-widget__item {
+    margin-bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.zenmux-widget__item:last-of-type {
+    margin-bottom: 0;
+}
+
+.zenmux-widget__label {
+    font-size: 0.8em;
+    opacity: 0.85;
+}
+
+.zenmux-widget__value {
+    font-family: inherit;
+    font-size: 0.9em;
+    font-weight: bold;
+}
+
+/* Progress Bar */
+.zenmux-widget__progress {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    margin-top: 5px;
+    overflow: hidden;
+}
+
+.zenmux-widget__progress-fill {
+    height: 100%;
+    background: var(--widget-accent);
+    width: 0%;
+    transition: width 0.8s ease-out, background-color 0.3s ease;
+}
+
+.zenmux-widget__progress-fill.warning {
+    background: #ff5252;
+}
+
+/* Detail Text */
+.zenmux-widget__detail {
+    width: 100%;
+    font-size: 0.7em;
+    opacity: 0.6;
+    margin-top: 3px;
+    font-family: inherit;
+}
+
+/* Resize Handle */
+.zenmux-widget__resize {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    width: 12px;
+    height: 12px;
+    cursor: nwse-resize;
+    opacity: 0.3;
+    transition: opacity 0.2s;
+}
+
+.zenmux-widget__resize:hover {
+    opacity: 0.7;
+}
+
+.zenmux-widget__resize::before,
+.zenmux-widget__resize::after {
+    content: '';
+    position: absolute;
+    background: white;
+    border-radius: 1px;
+}
+
+.zenmux-widget__resize::before {
+    width: 10px;
+    height: 2px;
+    bottom: 2px;
+    right: 0;
+    transform: rotate(-45deg);
+    transform-origin: bottom right;
+}
+
+.zenmux-widget__resize::after {
+    width: 6px;
+    height: 2px;
+    bottom: 0;
+    right: 0;
+    transform: rotate(-45deg);
+    transform-origin: bottom right;
+}
+
+/* No-key prompt */
+.zenmux-widget__nokey {
+    font-size: 0.75em;
+    opacity: 0.6;
+    text-align: center;
+    padding: 8px 0;
+}
